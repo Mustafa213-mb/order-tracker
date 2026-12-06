@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Order Tracker</h1>
+  <p id="source" class="source" role="status"></p>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="controls">
+    <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+    <input id="search" type="search" placeholder="Search order ID or customer" aria-label="Search orders">
+  </section>
+
+  <section class="bars" id="bars" aria-label="Orders by status"></section>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="num">Items</th><th class="num">Total</th><th class="num">Age</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No orders match this filter.</p>
+  </div>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button id="close" class="close" aria-label="Close details">Close</button>
+  <div id="detail"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

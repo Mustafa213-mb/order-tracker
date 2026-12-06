@@ -1,0 +1,280 @@
+[
+ {
+  "id": "ORD-1001",
+  "customer": "Aarav Mehta",
+  "city": "Indore",
+  "status": "NEW",
+  "statusLabel": "Processing",
+  "orderDate": "2026-11-25T13:22:25Z",
+  "daysSinceOrder": 11,
+  "itemCount": 2,
+  "totalAmount": 20500,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Noise-cancelling headset",
+    "qty": 1,
+    "price": 7900
+   },
+   {
+    "sku": "Mechanical keyboard",
+    "qty": 3,
+    "price": 4200
+   }
+  ]
+ },
+ {
+  "id": "ORD-1002",
+  "customer": "Priya Nair",
+  "city": "Kochi",
+  "status": "NEW",
+  "statusLabel": "Processing",
+  "orderDate": "2026-11-23T23:22:25Z",
+  "daysSinceOrder": 12,
+  "itemCount": 1,
+  "totalAmount": 1500,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Laptop stand",
+    "qty": 1,
+    "price": 1500
+   }
+  ]
+ },
+ {
+  "id": "ORD-1003",
+  "customer": "Rohan Verma",
+  "city": "Bhopal",
+  "status": "DELIVERED",
+  "statusLabel": "Delivered",
+  "orderDate": "2026-12-03T04:22:25Z",
+  "daysSinceOrder": 3,
+  "itemCount": 2,
+  "totalAmount": 9600,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Mechanical keyboard",
+    "qty": 1,
+    "price": 4200
+   },
+   {
+    "sku": "USB-C hub",
+    "qty": 3,
+    "price": 1800
+   }
+  ]
+ },
+ {
+  "id": "ORD-1004",
+  "customer": "Sara Khan",
+  "city": "Pune",
+  "status": "DELIVERED",
+  "statusLabel": "Delivered",
+  "orderDate": "2026-12-03T23:22:25Z",
+  "daysSinceOrder": 2,
+  "itemCount": 1,
+  "totalAmount": 5400,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "USB-C hub",
+    "qty": 3,
+    "price": 1800
+   }
+  ]
+ },
+ {
+  "id": "ORD-1005",
+  "customer": "Vikram Rao",
+  "city": "Hyderabad",
+  "status": "CANCELLED",
+  "statusLabel": "Cancelled",
+  "orderDate": "2026-11-17T16:22:25Z",
+  "daysSinceOrder": 19,
+  "itemCount": 3,
+  "totalAmount": 16700,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Laptop stand",
+    "qty": 1,
+    "price": 1500
+   },
+   {
+    "sku": "Webcam HD",
+    "qty": 1,
+    "price": 2600
+   },
+   {
+    "sku": "Mechanical keyboard",
+    "qty": 3,
+    "price": 4200
+   }
+  ]
+ },
+ {
+  "id": "ORD-1006",
+  "customer": "Ananya Das",
+  "city": "Kolkata",
+  "status": "SHIPPED",
+  "statusLabel": "On the way",
+  "orderDate": "2026-12-01T08:22:25Z",
+  "daysSinceOrder": 5,
+  "itemCount": 2,
+  "totalAmount": 6300,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "USB-C hub",
+    "qty": 1,
+    "price": 1800
+   },
+   {
+    "sku": "Laptop stand",
+    "qty": 3,
+    "price": 1500
+   }
+  ]
+ },
+ {
+  "id": "ORD-1007",
+  "customer": "Imran Sheikh",
+  "city": "Mumbai",
+  "status": "DELIVERED",
+  "statusLabel": "Delivered",
+  "orderDate": "2026-11-18T12:22:25Z",
+  "daysSinceOrder": 18,
+  "itemCount": 1,
+  "totalAmount": 4500,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Laptop stand",
+    "qty": 3,
+    "price": 1500
+   }
+  ]
+ },
+ {
+  "id": "ORD-1008",
+  "customer": "Neha Joshi",
+  "city": "Jaipur",
+  "status": "NEW",
+  "statusLabel": "Processing",
+  "orderDate": "2026-11-29T06:22:25Z",
+  "daysSinceOrder": 7,
+  "itemCount": 1,
+  "totalAmount": 4500,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Laptop stand",
+    "qty": 3,
+    "price": 1500
+   }
+  ]
+ },
+ {
+  "id": "ORD-1009",
+  "customer": "Karan Malhotra",
+  "city": "Delhi",
+  "status": "DELIVERED",
+  "statusLabel": "Delivered",
+  "orderDate": "2026-11-17T16:22:25Z",
+  "daysSinceOrder": 19,
+  "itemCount": 3,
+  "totalAmount": 11800,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "USB-C hub",
+    "qty": 2,
+    "price": 1800
+   },
+   {
+    "sku": "Webcam HD",
+    "qty": 2,
+    "price": 2600
+   },
+   {
+    "sku": "Laptop stand",
+    "qty": 2,
+    "price": 1500
+   }
+  ]
+ },
+ {
+  "id": "ORD-1010",
+  "customer": "Meera Iyer",
+  "city": "Chennai",
+  "status": "NEW",
+  "statusLabel": "Processing",
+  "orderDate": "2026-11-21T06:22:25Z",
+  "daysSinceOrder": 15,
+  "itemCount": 2,
+  "totalAmount": 6600,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "USB-C hub",
+    "qty": 3,
+    "price": 1800
+   },
+   {
+    "sku": "Desk lamp",
+    "qty": 1,
+    "price": 1200
+   }
+  ]
+ },
+ {
+  "id": "ORD-1011",
+  "customer": "Dev Patel",
+  "city": "Surat",
+  "status": "NEW",
+  "statusLabel": "Processing",
+  "orderDate": "2026-11-17T08:22:25Z",
+  "daysSinceOrder": 19,
+  "itemCount": 3,
+  "totalAmount": 49900,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Webcam HD",
+    "qty": 2,
+    "price": 2600
+   },
+   {
+    "sku": "27in monitor",
+    "qty": 3,
+    "price": 14500
+   },
+   {
+    "sku": "Desk lamp",
+    "qty": 1,
+    "price": 1200
+   }
+  ]
+ },
+ {
+  "id": "ORD-1012",
+  "customer": "Isha Gupta",
+  "city": "Lucknow",
+  "status": "SHIPPED",
+  "statusLabel": "On the way",
+  "orderDate": "2026-11-19T04:22:25Z",
+  "daysSinceOrder": 17,
+  "itemCount": 1,
+  "totalAmount": 2400,
+  "currency": "INR",
+  "items": [
+   {
+    "sku": "Desk lamp",
+    "qty": 2,
+    "price": 1200
+   }
+  ]
+ }
+]

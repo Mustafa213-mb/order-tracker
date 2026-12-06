@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+  <configuration-properties file="config.yaml"/>
+
+  <http:listener-config name="HTTP_Listener_config">
+    <http:listener-connection host="0.0.0.0" port="${http.port}"/>
+  </http:listener-config>
+
+  <!-- Shared error handling: maps errors to JSON + HTTP status -->
+  <error-handler name="global-error-handler">
+    <on-error-propagate type="APP:NOT_FOUND">
+      <set-variable variableName="httpStatus" value="404"/>
+      <ee:transform><ee:message><ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{ error: "NOT_FOUND", message: error.description }]]></ee:set-payload></ee:message></ee:transform>
+    </on-error-propagate>
+    <on-error-propagate type="ANY">
+      <set-variable variableName="httpStatus" value="500"/>
+      <ee:transform><ee:message><ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{ error: "INTERNAL_ERROR", message: error.description default "Unexpected error" }]]></ee:set-payload></ee:message></ee:transform>
+    </on-error-propagate>
+  </error-handler>
+
+  <!-- EXPERIENCE LAYER: GET /api/orders?status=SHIPPED -->
+  <flow name="exp-get-orders">
+    <http:listener config-ref="HTTP_Listener_config" path="/api/orders" allowedMethods="GET">
+      <http:response statusCode="200">
+        <http:headers>#[{'Access-Control-Allow-Origin': '*'}]</http:headers>
+      </http:response>
+      <http:error-response statusCode="#[vars.httpStatus default 500]">
+        <http:body>#[payload]</http:body>
+        <http:headers>#[{'Access-Control-Allow-Origin': '*'}]</http:headers>
+      </http:error-response>
+    </http:listener>
+    <set-variable variableName="status" value="#[attributes.queryParams.status]"/>
+    <logger level="INFO" message="#['Listing orders, status filter: ' ++ (vars.status default 'none')]"/>
+    <flow-ref name="process-enrich-orders"/>
+    <error-handler ref="global-error-handler"/>
+  </flow>
+
+  <!-- EXPERIENCE LAYER: GET /api/orders/{id} -->
+  <flow name="exp-get-order-by-id">
+    <http:listener config-ref="HTTP_Listener_config" path="/api/orders/{id}" allowedMethods="GET">
+      <http:response statusCode="200">
+        <http:headers>#[{'Access-Control-Allow-Origin': '*'}]</http:headers>
+      </http:response>
+      <http:error-response statusCode="#[vars.httpStatus default 500]">
+        <http:body>#[payload]</http:body>
+        <http:headers>#[{'Access-Control-Allow-Origin': '*'}]</http:headers>
+      </http:error-response>
+    </http:listener>
+    <set-variable variableName="orderId" value="#[attributes.uriParams.id]"/>
+    <flow-ref name="process-enrich-orders"/>
+    <set-payload value="#[payload filter ($.id == vars.orderId)]"/>
+    <choice>
+      <when expression="#[isEmpty(payload)]">
+        <raise-error type="APP:NOT_FOUND" description="#['Order ' ++ vars.orderId ++ ' not found']"/>
+      </when>
+      <otherwise>
+        <set-payload value="#[payload[0]]"/>
+      </otherwise>
+    </choice>
+    <error-handler ref="global-error-handler"/>
+  </flow>
+
+  <!-- PROCESS LAYER: business rules via DataWeave -->
+  <sub-flow name="process-enrich-orders">
+    <flow-ref name="system-read-orders"/>
+    <ee:transform>
+      <ee:message><ee:set-payload resource="dwl/enrich-orders.dwl"/></ee:message>
+    </ee:transform>
+  </sub-flow>
+
+  <!-- SYSTEM LAYER: source of record (swap for DB/SAP/Salesforce connector) -->
+  <sub-flow name="system-read-orders">
+    <ee:transform><ee:message><ee:set-payload><![CDATA[%dw 2.0
+output application/java
+---
+readUrl("classpath://orders.json", "application/json")]]></ee:set-payload></ee:message></ee:transform>
+  </sub-flow>
+</mule>

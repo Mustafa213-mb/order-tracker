@@ -1,0 +1,8 @@
+target/
+.mule/
+.studio/
+.settings/
+.project
+.classpath
+node_modules/
+.DS_Store
